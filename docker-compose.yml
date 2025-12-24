@@ -1,0 +1,21 @@
+services:
+  spiderfoot:
+    build:
+      context: ./spiderfoot
+      dockerfile: Dockerfile
+    container_name: spiderfoot-pro
+    restart: always
+    volumes:
+      - ./spiderfoot-data:/var/lib/spiderfoot
+    networks:
+      - web
+    ports:
+      - "8085:5001"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.spiderfoot.rule=Host(`osint.nomadprompters.es`)"
+      - "traefik.http.services.spiderfoot.loadbalancer.server.port=5001"
+
+networks:
+  web:
+    external: true
