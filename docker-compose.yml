@@ -10,7 +10,7 @@ services:
     networks:
       - web
     ports:
-      - "8085:5001"
+      - "127.0.0.1:8085:5001"
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.spiderfoot.rule=Host(`osint.nomadprompters.es`)"
